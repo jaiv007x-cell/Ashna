@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chandelier Studio App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{--bg:#f7f6f2;--surface:#fdfcf9;--surface2:#f0ede7;--line:#d8d2c8;--text:#231f19;--muted:#716b62;--primary:#0a6668;--primary2:#d9eceb;--accent:#b07a2b;--radius:18px;--shadow:0 18px 48px rgba(30,25,18,.09)}
+    [data-theme="dark"]{--bg:#131210;--surface:#1c1a17;--surface2:#25221e;--line:#3b352f;--text:#f2eee7;--muted:#b0a89e;--primary:#74b8ba;--primary2:#21484a;--accent:#d8b06b;--radius:18px;--shadow:0 18px 48px rgba(0,0,0,.36)}
+    *{box-sizing:border-box} html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,sans-serif} body{min-height:100vh}
+    .shell{display:grid;grid-template-columns:280px 1fr;min-height:100vh}.side{padding:24px;border-right:1px solid var(--line);background:linear-gradient(180deg,var(--surface),var(--bg))}
+    .brand{display:flex;gap:14px;align-items:center;margin-bottom:24px}.logo{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,var(--primary2),transparent 65%),var(--surface2)}
+    .logo svg{width:28px;height:28px}.brand h1{font-family:"Instrument Serif",serif;font-size:30px;line-height:1;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .menu{display:grid;gap:10px}.chip{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+    .main{padding:26px;display:grid;gap:18px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.top h2{margin:0;font-size:32px;font-family:"Instrument Serif",serif;font-weight:400}.top p{margin:4px 0 0;color:var(--muted)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:12px 16px;border-radius:999px;cursor:pointer}.btn.primary{background:var(--primary);border-color:var(--primary);color:white}
+    .grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.panel{padding:18px}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.section-title h3{margin:0;font-size:18px}.muted{color:var(--muted)}
+    .upload{border:1.5px dashed var(--line);border-radius:18px;padding:18px;background:linear-gradient(180deg,var(--surface2),transparent);display:grid;gap:14px}.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .thumbs img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--surface2)}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field{display:grid;gap:7px}
+    .field label{font-size:13px;color:var(--muted)}.field input,.field select,.field textarea{width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:12px}.field textarea{min-height:100px;resize:vertical}
+    .costbox{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--bg)}.metric strong{display:block;font-size:28px;font-family:"Instrument Serif",serif;font-weight:400}
+    .viewer{width:100%;height:440px;background:radial-gradient(circle at 50% 30%, rgba(255,255,255,.08), transparent 40%),linear-gradient(180deg,#0e0d0b,#1a1714);border-radius:18px;border:1px solid var(--line);position:relative;overflow:hidden}.ideas,.downloads{display:grid;gap:10px}.idea,.dl{padding:14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+    .dl{display:flex;justify-content:space-between;align-items:center;gap:12px}.tag{font-size:12px;padding:6px 10px;border-radius:999px;background:var(--primary2);color:var(--text)}.footer-note{font-size:12px;color:var(--muted)}
+    canvas{width:100%;height:100%;display:block}.status{font-size:13px;color:var(--muted)}
+    @media (max-width: 980px){.shell{grid-template-columns:1fr}.side{border-right:none;border-bottom:1px solid var(--line)}.grid{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(2,1fr)}.costbox,.formgrid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="32" cy="13" r="6"></circle><path d="M32 19V28"></path><path d="M16 27C20 22 24 22 32 22C40 22 44 22 48 27"></path><path d="M18 28V38M32 22V42M46 28V38"></path><circle cx="18" cy="44" r="5"></circle><circle cx="32" cy="48" r="6"></circle><circle cx="46" cy="44" r="5"></circle></svg>
+      </div>
+      <div><h1>Chandelier Studio</h1><p>Full-stack design workspace</p></div>
+    </div>
+    <div class="menu">
+      <div class="chip">Sketch and photo upload</div>
+      <div class="chip">AI ideas via API</div>
+      <div class="chip">Costing via backend</div>
+      <div class="chip">JSON and CSV export</div>
+      <div class="chip">3ds Max and AutoCAD pack downloads</div>
+      <div class="chip">Ready to deploy</div>
+    </div>
+    <p class="footer-note" style="margin-top:16px">Run with FastAPI locally, or deploy to Render, Railway, Fly.io, or a VPS.</p>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div>
+        <h2>Backend-powered chandelier design bot</h2>
+        <p>Upload inputs, analyze design direction, calculate costing, export files, and host the app on the web.</p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="themeToggle">Toggle theme</button>
+        <button class="btn" id="healthBtn">API health</button>
+        <button class="btn primary" id="analyzeBtn">Analyze design</button>
+      </div>
+    </div>
+    <section class="grid">
+      <div class="card panel">
+        <div class="section-title"><h3>Design input</h3><span class="tag">Frontend + API</span></div>
+        <div class="upload">
+          <div class="field"><label>Upload sketch or chandelier photos</label><input type="file" id="fileInput" accept="image/*" multiple></div>
+          <div class="thumbs" id="thumbs">
+            <img src="/assets/ref-01.jpg" alt="Reference 1" loading="lazy" width="400" height="400">
+            <img src="/assets/ref-02.jpg" alt="Reference 2" loading="lazy" width="400" height="400">
+            <img src="/assets/ref-03.jpg" alt="Reference 3" loading="lazy" width="400" height="400">
+            <img src="/assets/ref-04.jpg" alt="Reference 4" loading="lazy" width="400" height="400">
+          </div>
+          <div class="formgrid">
+            <div class="field"><label>Style family</label><select id="style"><option>Luxury modern</option><option>Classic crystal</option><option>Brass lantern</option><option>Minimal sculptural</option></select></div>
+            <div class="field"><label>Primary material</label><select id="material"><option>Brass</option><option>Crystal</option><option>Porcelain</option><option>Bronze</option><option>Glass</option></select></div>
+            <div class="field"><label>Overall width (mm)</label><input id="width" type="number" value="812"></div>
+            <div class="field"><label>Overall height (mm)</label><input id="height" type="number" value="1400"></div>
+            <div class="field"><label>Shade / body count</label><input id="count" type="number" value="3"></div>
+            <div class="field"><label>Complexity</label><select id="complexity"><option value="1.0">Standard</option><option value="1.35" selected>High</option><option value="1.7">Institutional</option></select></div>
+            <div class="field"><label>Metal rate ($)</label><input id="metalRate" type="number" value="850"></div>
+            <div class="field"><label>Shade rate ($)</label><input id="shadeRate" type="number" value="480"></div>
+          </div>
+          <div class="field"><label>Design notes</label><textarea id="notes">Triple pendant composition with ribbed shades, premium 3ds Max render quality, editable CAD workflow, website-hosted design dashboard.</textarea></div>
+          <div class="status" id="status">Ready.</div>
+        </div>
+      </div>
+      <div class="card panel">
+        <div class="section-title"><h3>Preview</h3><span class="tag">Concept viewer</span></div>
+        <div class="viewer"><canvas id="c"></canvas></div>
+        <p class="footer-note">This viewer is for layout preview. Final production modeling still happens through 3ds Max / AutoCAD exports.</p>
+      </div>
+    </section>
+    <section class="grid">
+      <div class="card panel">
+        <div class="section-title"><h3>Costing</h3><span class="tag">API result</span></div>
+        <div class="costbox">
+          <div class="metric"><span class="muted">Material</span><strong id="matCost">$0</strong></div>
+          <div class="metric"><span class="muted">Labor</span><strong id="laborCost">$0</strong></div>
+          <div class="metric"><span class="muted">Total</span><strong id="totalCost">$0</strong></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn" id="costBtn">Calculate cost</button>
+          <button class="btn" id="jsonBtn">Download JSON spec</button>
+          <button class="btn primary" id="csvBtn">Download costing CSV</button>
+        </div>
+      </div>
+      <div class="card panel">
+        <div class="section-title"><h3>AI design ideas</h3><span class="tag">Suggestions</span></div>
+        <div class="ideas" id="ideas"></div>
+      </div>
+    </section>
+    <section class="grid">
+      <div class="card panel">
+        <div class="section-title"><h3>Downloads</h3><span class="tag">Bundled packs</span></div>
+        <div class="downloads">
+          <div class="dl"><div><strong>Institutional render pack</strong><div class="muted">Arnold presets and render docs</div></div><a class="btn" href="/exports/chandelier-studio-ultimate-institutional.zip" download>Download</a></div>
+          <div class="dl"><div><strong>General chandelier 3D pack</strong><div class="muted">OBJ, DXF, Max workflow</div></div><a class="btn" href="/exports/chandelier-max-model-pack.zip" download>Download</a></div>
+          <div class="dl"><div><strong>Apparatus pendant pack</strong><div class="muted">Precision reconstruction pack</div></div><a class="btn" href="/exports/apparatus-pip-lantern-3pendant-maxpack.zip" download>Download</a></div>
+          <div class="dl"><div><strong>Static webapp pack</strong><div class="muted">Previous frontend-only version</div></div><a class="btn" href="/exports/chandelier-studio-webapp-complete.zip" download>Download</a></div>
+        </div>
+      </div>
+      <div class="card panel">
+        <div class="section-title"><h3>Deployment</h3><span class="tag">Host it</span></div>
+        <div class="ideas">
+          <div class="idea"><strong>Local</strong><div class="muted">Install requirements, run uvicorn backend.main:app --reload, open the root URL.</div></div>
+          <div class="idea"><strong>Server</strong><div class="muted">Deploy the project to Render, Railway, Fly.io, or any VPS with Python 3.11+.</div></div>
+          <div class="idea"><strong>Next upgrade</strong><div class="muted">Replace the rule-based endpoints with a real image-analysis model, database, auth, project history, and server-generated OBJ/FBX files.</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const fmt = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n||0);
+function payload(){
+  return {
+    style: $('#style').value,
+    material: $('#material').value,
+    width_mm: +$('#width').value,
+    height_mm: +$('#height').value,
+    body_count: +$('#count').value,
+    complexity: +$('#complexity').value,
+    notes: $('#notes').value,
+    metal_rate: +$('#metalRate').value,
+    shade_rate: +$('#shadeRate').value,
+    fabrication_multiplier: 1.85,
+    margin_multiplier: 1.35
+  };
+}
+async function postJSON(url, data){
+  const r = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(!r.ok) throw new Error('Request failed');
+  return r;
+}
+function setCost(v){ $('#matCost').textContent=fmt(v.material_cost); $('#laborCost').textContent=fmt(v.labor_cost); $('#totalCost').textContent=fmt(v.total_cost); }
+function setIdeas(arr){ $('#ideas').innerHTML = arr.map((t,i)=>`<div class="idea"><strong>Idea ${i+1}</strong><div class="muted">${t}</div></div>`).join(''); }
+$('#themeToggle').onclick = ()=>document.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+$('#healthBtn').onclick = async ()=>{ const r = await fetch('/api/health'); const j = await r.json(); $('#status').textContent = `API ${j.status}`; };
+$('#costBtn').onclick = async ()=>{ $('#status').textContent='Calculating cost...'; const r = await postJSON('/api/cost', payload()); const j = await r.json(); setCost(j); $('#status').textContent='Cost updated.'; };
+$('#analyzeBtn').onclick = async ()=>{
+  $('#status').textContent='Analyzing design...';
+  const fd = new FormData();
+  const p = payload(); Object.entries(p).forEach(([k,v])=>fd.append(k,v));
+  const files = $('#fileInput').files; [...files].forEach(f=>fd.append('files', f));
+  const r = await fetch('/api/analyze',{method:'POST',body:fd});
+  const j = await r.json();
+  setCost(j.costing); setIdeas(j.ideas); $('#status').textContent='Analysis complete.'; pulseScene();
+};
+$('#jsonBtn').onclick = async ()=>{ const r = await postJSON('/api/export/spec', payload()); const b = await r.blob(); dl(b,'chandelier-spec.json'); };
+$('#csvBtn').onclick = async ()=>{ const r = await postJSON('/api/export/csv', payload()); const b = await r.blob(); dl(b,'chandelier-costing.csv'); };
+function dl(blob, name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
+$('#fileInput').addEventListener('change', e=>{
+  const host=$('#thumbs'); host.innerHTML='';
+  [...e.target.files].slice(0,8).forEach(file=>{ const fr=new FileReader(); fr.onload=ev=>{ const img=document.createElement('img'); img.src=ev.target.result; img.alt=file.name; img.width=400; img.height=400; img.loading='lazy'; host.appendChild(img); }; fr.readAsDataURL(file); });
+});
+const canvas = document.getElementById('c'); const ctx = canvas.getContext('2d');
+function fit(){ const r=canvas.getBoundingClientRect(); canvas.width=r.width*devicePixelRatio; canvas.height=r.height*devicePixelRatio; ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);} fit(); addEventListener('resize', fit);
+let tick=0, impulse=0;
+function ball(x,y,r,c){const g=ctx.createRadialGradient(x-r*.35,y-r*.45,r*.15,x,y,r);g.addColorStop(0,'rgba(255,255,255,.4)');g.addColorStop(1,c);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}
+function shade(x,y,w,h){for(let i=0;i<30;i++){const yy=y+(h/30)*i;const ww=w-Math.sin(i/30*Math.PI)*10;ctx.strokeStyle=i%2?'rgba(235,229,218,.9)':'rgba(248,245,236,.95)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-ww/2,yy);ctx.lineTo(x+ww/2,yy);ctx.stroke();}}
+function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#0d0c0a');bg.addColorStop(1,'#1a1714');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);const cx=w/2,top=82+Math.sin(tick/50)*2;ctx.strokeStyle='rgba(200,170,110,.95)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,top-16);ctx.stroke();ball(cx,top,18,'#8c6937');const spread=128+impulse*8;[[cx-spread,top+18],[cx,top+6],[cx+spread,top+18]].forEach(([x,y],i)=>{ctx.strokeStyle='rgba(180,140,80,.95)';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx,top);ctx.lineTo(x,y);ctx.stroke();ball(x,y,13,'#826136');[x-13,x,x+13].forEach(rx=>{ctx.beginPath();ctx.moveTo(rx,y+2);ctx.lineTo(rx,y+145+(i===1?18:0));ctx.stroke();});const sy=y+145+(i===1?18:0)-120;shade(x,sy,i===1?92:78,i===1?150:122);[x-14,x,x+14].forEach(bx=>{ctx.beginPath();ctx.moveTo(bx,sy+122+(i===1?28:0));ctx.lineTo(bx,sy+170+(i===1?28:0));ctx.stroke();ball(bx,sy+182+(i===1?28:0),9,'#8f6a39');});});tick++;impulse*=0.92;requestAnimationFrame(draw);} function pulseScene(){impulse=1;} draw();
+</script>
+</body>
+</html>
